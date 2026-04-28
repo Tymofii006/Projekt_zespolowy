@@ -1,0 +1,41 @@
+﻿@using AutoRealmProject
+@model IEnumerable<AutoRealmProject.Backend.Entities.CarAd>
+
+@{
+    ViewData["Title"] = "Доступные объявления";
+}
+
+<h2>Доступные объявления</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Марка</th>
+            <th>Модель</th>
+            <th>Год</th>
+            <th>Цена</th>
+            <th>Пробег</th>
+            <th>Город</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Brand)</td>
+                <td>@Html.DisplayFor(modelItem => item.Model)</td>
+                <td>@Html.DisplayFor(modelItem => item.Year)</td>
+                <td>@HtmlHelpers.FormatPrice(item.Price)</td>
+                <td>@HtmlHelpers.FormatMileage(item.Mileage)</td>
+                <td>@Html.DisplayFor(modelItem => item.City)</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.AdId" class="btn btn-sm btn-info">
+                        <i class="fa-solid fa-circle-info"></i>
+                        Подробнее
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
